@@ -6,7 +6,7 @@ namespace MainMethodAssignment
     class Program
     {
         /// <summary>
-        /// Main method that demonstrates the overloaded PerformMath methods
+        /// Main method that demonstrates calling PerformMath with normal and named parameters
         /// </summary>
         /// <param name="args">Command line arguments (not used in this program)</param>
         static void Main(string[] args)
@@ -14,30 +14,24 @@ namespace MainMethodAssignment
             // Instantiate the MathOperations class to access its methods
             MathOperations mathOps = new MathOperations();
 
-            // Call the first overloaded method with an integer parameter
-            int integerInput = 15;
-            // Perform math operation on the integer
-            int integerResult = mathOps.PerformMath(integerInput);
-            // Display the result to the screen
-            Console.WriteLine($"Result of PerformMath with integer {integerInput}: {integerResult}");
+            // Call the method normally with two integer parameters
+            Console.WriteLine("Calling PerformMath normally:");
+            mathOps.PerformMath(10, 20);
 
-            // Call the second overloaded method with a decimal parameter
-            decimal decimalInput = 7.5m;
-            // Perform math operation on the decimal
-            int decimalResult = mathOps.PerformMath(decimalInput);
-            // Display the result to the screen
-            Console.WriteLine($"Result of PerformMath with decimal {decimalInput}: {decimalResult}");
-
-            // Call the third overloaded method with a string parameter that equates to an integer
-            string stringInput = "25";
-            // Perform math operation on the string (after conversion to integer)
-            int stringResult = mathOps.PerformMath(stringInput);
-            // Display the result to the screen
-            Console.WriteLine($"Result of PerformMath with string \"{stringInput}\": {stringResult}");
+            // Call the method using named parameters
+            Console.WriteLine("\nCalling PerformMath with named parameters:");
+            mathOps.PerformMath(firstNumber: 15, secondNumber: 30);
 
             // Keep the console window open until the user presses a key
             Console.WriteLine("\nPress any key to exit...");
-            Console.ReadKey();
+            try
+            {
+                Console.ReadKey();
+            }
+            catch (InvalidOperationException)
+            {
+                // Console input not available, program will exit normally
+            }
         }
     }
 }
